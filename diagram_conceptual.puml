@@ -1,0 +1,111 @@
+@startuml "Diagrama Conceptual WorkMeter"
+
+title Diagrama Conceptual — WorkMeter
+
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+skinparam classAttributeIconSize 10
+
+skinparam class {
+  BackgroundColor #F2F2F2
+  BorderColor #78909C
+  FontColor #222222
+  AttributeFontColor #222222
+}
+
+skinparam Arrow {
+  Color #607D8B
+  FontColor #222222
+}
+
+class Usuario {
+  id
+  nombre
+  correo
+  contraseña
+  rol
+}
+
+class Obra {
+  id
+  nombre
+  ubicación
+  estado
+}
+
+class Maquinaria {
+  id
+  nombre
+  tipo
+  modelo
+  estado
+}
+
+class ContratoAlquiler {
+  id
+  fechaInicio
+  fechaFin
+  costoPorHora
+}
+
+class Sensor {
+  id
+  tipo
+  umbralInactividad
+  estadoConexion
+}
+
+class Reporte {
+  id
+  fecha
+  horasActivas
+  horasInactivas
+  costoTotal
+  tipo
+}
+
+class Telemetria {
+  id
+  fechaHora
+  nivelVibracion
+  consumoEnergetico
+  estadoDetectado
+}
+
+class Alerta {
+  id
+  tipo
+  prioridad
+  fechaHora
+  atendida
+}
+
+class Incidencia {
+  id
+  descripcion
+  fechaRegistro
+  causa
+}
+
+Usuario "1" -- "1..*" Obra : supervisa/administra
+
+Obra "1" -- "1..*" Maquinaria : contiene
+Obra "1" -- "1..*" Reporte : contiene
+
+Maquinaria "1" -- "1" ContratoAlquiler : tiene
+Maquinaria "1" -- "1" Sensor : tiene asociado
+Maquinaria "1" -- "1..*" Reporte : aparece en
+
+Sensor "1" -- "1..*" Telemetria : genera
+
+Telemetria "1..*" -- "1..*" Alerta : puede disparar
+
+Alerta "1" -- "0..1" Incidencia : origina
+
+ContratoAlquiler -[hidden]right- Sensor
+Sensor -[hidden]right- Reporte
+
+@enduml

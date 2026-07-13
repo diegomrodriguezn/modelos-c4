@@ -1,0 +1,49 @@
+@startuml "WorkMeter Context Diagram"
+
+title WorkMeter - Context Diagram
+top to bottom direction
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #666666
+  FontColor white
+}
+
+rectangle "<i>«person»</i>\n\n<b>Supervisor de Obra</b>\n\nMonitorea maquinaria\ny recibe alertas" as Supervisor #124F85
+
+rectangle "<i>«person»</i>\n\n<b>Administrador de\nProyectos</b>\n\nRegistra maquinaria\ny revisa reportes" as Admin #124F85
+
+rectangle "<i>«person»</i>\n\n<b>Director de Proyecto</b>\n\nEvalúa costos, rendimiento\ny continuidad de equipos" as Director #124F85
+
+rectangle "<i>«person»</i>\n\n<b>Jefe de Oficina\nTécnica</b>\n\nAnaliza información técnica\ny uso de maquinaria" as Oficina #124F85
+
+rectangle "<i>«person»</i>\n\n<b>Jefe de Calidad</b>\n\nSupervisa indicadores\ny cumplimiento operativo" as Calidad #124F85
+
+rectangle "<i>«person»</i>\n\n<b>Ingeniero MEP</b>\n\nConsulta estados, alertas\ny rendimiento de equipos" as MEP #124F85
+
+rectangle "<i>«system»</i>\n\n<b>WorkMeter</b>\n\nPlataforma web para monitoreo,\nalertas, reportes y control\nde maquinaria" as WorkMeter #1976C9
+
+rectangle "<i>«external system»</i>\n\n<b>Sistema de Sensores IoT</b>\n\nEnvía lecturas de temperatura,\nmovimiento y vibración" as IoT #999999
+
+rectangle "<i>«external system»</i>\n\n<b>Servicio de Correo</b>\n\nEnvía notificaciones\na los usuarios" as Email #999999
+
+Supervisor -[hidden]right- Admin
+Admin -[hidden]right- Director
+
+Oficina -[hidden]right- Calidad
+Calidad -[hidden]right- MEP
+
+Supervisor --> WorkMeter : Monitorea maquinaria
+Admin --> WorkMeter : Gestiona maquinaria y reportes
+Director --> WorkMeter : Evalúa costos y continuidad
+Oficina --> WorkMeter : Consulta información técnica
+Calidad --> WorkMeter : Revisa indicadores
+MEP --> WorkMeter : Consulta estados y alertas
+
+IoT --> WorkMeter : Envía lecturas cada 15 segundos
+WorkMeter --> Email : Envía notificaciones
+
+@enduml

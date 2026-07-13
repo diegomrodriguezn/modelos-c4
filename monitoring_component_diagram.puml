@@ -1,0 +1,59 @@
+@startuml "Monitoring Component Diagram"
+
+title WorkMeter - Monitoring Component Diagram
+top to bottom direction
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam linetype ortho
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #777777
+  FontColor #222222
+  BorderStyle dashed
+}
+
+skinparam rectangle {
+  BorderColor #666666
+  FontColor #FFFFFF
+}
+
+skinparam database {
+  BorderColor #666666
+  FontColor #FFFFFF
+}
+
+skinparam Arrow {
+  Color #777777
+}
+
+rectangle "«container»\n<b>Single Page Application</b>\n[React + Vite]\n\nMonitoreo y alertas\nde maquinaria" as SPA #3F8DD5
+
+package "Monitoring Bounded Context\n[container]" {
+
+  rectangle "«component»\n<b>Interfaces</b>" as Interfaces #82B7E8
+
+  rectangle "«component»\n<b>Application</b>" as Application #82B7E8
+
+  rectangle "«component»\n<b>Domain</b>" as Domain #82B7E8
+
+  rectangle "«component»\n<b>Infrastructure</b>" as Infrastructure #82B7E8
+
+  rectangle "«component»\n<b>Security Connector</b>" as Security #82B7E8
+
+  Interfaces --> Application
+  Application --> Domain
+  Application --> Infrastructure
+  Infrastructure --> Security
+}
+
+database "«container»\n<b>Database</b>\n[PostgreSQL - Neon]\n\nAlmacena lecturas,\nestados y alertas" as DB #3F8DD5
+
+SPA --> Interfaces
+Infrastructure --> DB
+Security --> DB
+
+Domain -[hidden]right- Infrastructure
+
+@enduml

@@ -1,0 +1,75 @@
+@startuml "WorkMeter Component Diagram"
+
+title WorkMeter - Component Diagram
+
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam linetype ortho
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #777777
+  FontColor #222222
+  BorderStyle dashed
+}
+
+skinparam rectangle {
+  BorderColor #666666
+  FontColor #FFFFFF
+}
+
+skinparam database {
+  BorderColor #666666
+  FontColor #FFFFFF
+}
+
+skinparam Arrow {
+  Color #777777
+  FontColor #333333
+}
+
+rectangle "«container»\n<b>Single Page Application</b>\n[React + Vite]\n\nInterfaz web de WorkMeter" as SPA #3F8DD5
+
+package "Backend Application\n[Node.js + Express - Render]" {
+
+  rectangle "«component»\n<b>IAM</b>\n\nUsuarios y roles" as IAM #82B7E8
+
+  rectangle "«component»\n<b>Machinery</b>\n\nGestión de maquinaria" as Machinery #82B7E8
+
+  rectangle "«component»\n<b>Monitoring</b>\n\nLecturas y estados" as Monitoring #82B7E8
+
+  rectangle "«component»\n<b>Alerts</b>\n\nAlertas por estado" as Alerts #82B7E8
+
+  rectangle "«component»\n<b>Reporting</b>\n\nReportes y costos" as Reporting #82B7E8
+
+  rectangle "«component»\n<b>Shared</b>\n\nServicios compartidos" as Shared #82B7E8
+
+  IAM -[hidden]right- Machinery
+  Machinery -[hidden]right- Monitoring
+
+  Alerts -[hidden]right- Reporting
+  Reporting -[hidden]right- Shared
+
+  Monitoring --> Alerts : cambio de estado
+  Monitoring --> Reporting : historial de uso
+  Machinery --> Reporting : datos y costos
+
+  IAM --> Shared
+  Machinery --> Shared
+  Monitoring --> Shared
+  Alerts --> Shared
+  Reporting --> Shared
+}
+
+database "«container»\n<b>Database</b>\n[PostgreSQL - Neon]\n\nDatos de WorkMeter" as DB #3F8DD5
+
+SPA --> IAM
+SPA --> Machinery
+SPA --> Monitoring
+SPA --> Alerts
+SPA --> Reporting
+
+Shared --> DB : lee y escribe
+
+@enduml

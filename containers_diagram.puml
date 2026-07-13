@@ -1,0 +1,73 @@
+@startuml "WorkMeter Container Diagram"
+
+title WorkMeter - Container Diagram
+top to bottom direction
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #666666
+  FontColor white
+}
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #777777
+  FontColor #333333
+  BorderStyle dashed
+}
+
+skinparam database {
+  BackgroundColor #3F8DD5
+  BorderColor #666666
+  FontColor white
+}
+
+rectangle "«person»\n<b>Supervisor de Obra</b>\n\nMonitorea maquinaria\ny recibe alertas" as Supervisor #124F85
+
+rectangle "«person»\n<b>Administrador de Proyectos</b>\n\nRegistra maquinaria\ny consulta reportes" as Admin #124F85
+
+rectangle "«person»\n<b>Director de Proyecto</b>\n\nEvalúa costos y continuidad\nde maquinaria" as Director #124F85
+
+rectangle "«person»\n<b>Jefe de Oficina Técnica</b>\n\nAnaliza el uso técnico\nde los equipos" as Oficina #124F85
+
+rectangle "«person»\n<b>Jefe de Calidad</b>\n\nRevisa indicadores\ny cumplimiento" as Calidad #124F85
+
+rectangle "«person»\n<b>Ingeniero MEP</b>\n\nConsulta estados, alertas\ny rendimiento" as MEP #124F85
+
+package "WorkMeter\n«system»" as WorkMeter {
+
+  rectangle "«container»\n<b>Web Application</b>\n[Firebase Hosting]\n\nPublica y entrega la aplicación\nal navegador del usuario" as Web #3F8DD5
+
+  rectangle "«container»\n<b>Single Page Application</b>\n[React + Vite]\n\nProvee monitoreo, alertas,\nreportes y gestión de maquinaria" as SPA #3F8DD5
+
+  rectangle "«container»\n<b>Backend Application</b>\n[Node.js + Express - Render]\n\nProcesa la lógica de negocio\nmediante servicios REST" as API #3F8DD5
+
+  database "«container»\n<b>Database</b>\n[PostgreSQL - Neon]\n\nAlmacena usuarios, maquinaria,\ntelemetría, alertas y reportes" as DB
+}
+
+rectangle "«external system»\n<b>Sistema de Sensores IoT</b>\n\nEnvía lecturas de temperatura,\nmovimiento y vibración" as IoT #999999
+
+rectangle "«external system»\n<b>Servicio de Correo</b>\n\nEnvía mensajes a los usuarios" as Email #999999
+
+Supervisor -[hidden]right- Admin
+Admin -[hidden]right- Director
+Oficina -[hidden]right- Calidad
+Calidad -[hidden]right- MEP
+
+Supervisor --> Web : Accede usando HTTPS
+Admin --> Web : Accede usando HTTPS
+Director --> Web : Accede usando HTTPS
+Oficina --> Web : Accede usando HTTPS
+Calidad --> Web : Accede usando HTTPS
+MEP --> Web : Accede usando HTTPS
+
+Web --> SPA : Entrega la aplicación
+SPA --> API : Solicitudes HTTPS / JSON
+API --> DB : Lee y escribe datos
+IoT --> API : Lecturas cada 15 segundos
+API --> Email : Envía correos
+
+@enduml
